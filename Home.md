@@ -15,7 +15,16 @@ The complete source code can be downloaded and modified [here](https://github.co
 
 ### How do I use the tool?
 The tool allows computing a concrete under-approximation from the predicate abstraction of an event-B system.
-It can be used with the following command in a terminal:
+StraTest currently has dependencies with the following tools:
+* Z3 (which can be downloaded [here](https://github.com/Z3Prover/z3)).
+* JDOM2 (which can be downloaded [here](http://www.jdom.org/downloads/)).
+
+Once you have downloaded the previous dependencies, create a **lib** folder next to the **stratest.jar** file:
+
+`$> mkdir lib`
+
+Compile Z3 by following the instructions in the Z3 wiki page.It produces the following libraries: **libz3java.so** and **z3.jar**. Simply copy these files to a li
+StraTest can then be used with the following command in a terminal:
 
 `$> java -jar stratest.jar eventBFile.ebm abstractionPredicatesFile.ap outputFolder` where:
 * **eventBFile.ebm** is the event-b model in EBM format (see the examples [here](https://github.com/stratosphr/stratest/tree/master/resources/eventb)).
