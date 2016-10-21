@@ -15,24 +15,34 @@ The complete source code can be downloaded and modified [here](https://github.co
 
 ### How do I use the tool?
 The tool allows computing a concrete under-approximation from the predicate abstraction of an event-B system.
+
+### 1. Dependencies
 StraTest currently has dependencies with the following tools:
 * Z3 (which can be downloaded [here](https://github.com/Z3Prover/z3)).
 * JDOM2 (which can be downloaded [here](http://www.jdom.org/downloads/)).
 
-Once you have downloaded the previous dependencies, create a **lib** folder next to the **stratest.jar** file:
+Once you have downloaded the previous dependencies, create the following folders next to the **`stratest.jar`** file:
 
 `$> mkdir lib`
 
-Compile Z3 by following the instructions in the Z3 wiki page.It produces the following libraries: **libz3java.so** and **z3.jar**. Simply copy these files to a li
-StraTest can then be used with the following command in a terminal:
+`$> mkdir lib/bparser`
+
+`$> mkdir lib/z3`
+
+Unzip the file **`jdom-2.*.*.zip`** and copy the extracted **`jdom-2.*.*.jar`** file in the **`lib/bparser`** folder.
+
+Compile Z3 by following the instructions in the [Z3 wiki page](https://github.com/Z3Prover/z3). The compilation generates the following libraries: **`libz3java.so`** and **`z3.jar`**. Simply copy these files in the **`lib/z3`** folder. 
+
+### 2. Usage
+Once the previous step is done, StraTest can be used with the following command in a terminal:
 
 `$> java -jar stratest.jar eventBFile.ebm abstractionPredicatesFile.ap outputFolder` where:
-* **eventBFile.ebm** is the event-b model in EBM format (see the examples [here](https://github.com/stratosphr/stratest/tree/master/resources/eventb)).
-* **abstractionPredicatesFile.ap** is the set of abstraction predicates in AP format (see the examples [here](https://github.com/stratosphr/stratest/tree/master/resources/eventb)).
+* **`eventBFile.ebm`** is the event-b model in EBM format (see the examples [here](https://github.com/stratosphr/stratest/tree/master/resources/eventb)).
+* **`abstractionPredicatesFile.ap`** is the set of abstraction predicates in AP format (see the examples [here](https://github.com/stratosphr/stratest/tree/master/resources/eventb)).
 * **outputFolder** is the name of the folder in which StraTest will generate its output.
 
 The tool outputs statistics about the under-approximation, concrete tests suites, as well as a graphviz representation (.dot format) of the under-approximation.
-To generate a PDF visualization of the under-approximation, you need to first install graphviz. For Ubuntu-like systems, the installation command is the following:
+To generate a PDF visualization of the under-approximation, you need to first install **`graphviz`**. For Ubuntu-like systems, the installation command is the following:
 
 `$> sudo apt-get install graphviz`
 
