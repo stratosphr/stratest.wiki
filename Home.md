@@ -8,7 +8,7 @@ StraTest is a Java (v.8) library for applying model-based testing and predicate 
 * System abstraction computation
 * Abstract transitions modality checking
 * Abstract states and transitions concretisation
-* Concrete abstraction under-approximation computation
+* Computation of a Concrete under-approximation of an covering all abstract states and transitions
 * Tests generation from under-approximation using the Chinese Postman algorithm
 
 The complete source code can be downloaded and modified [here](https://github.com/stratosphr/stratest).
